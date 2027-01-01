@@ -105,7 +105,7 @@ const SP = () => (typeof innerWidth === 'number' && innerWidth <= 700 ? SPOTSM :
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { open: '', clip: 0, pn: [0, 0, 0], pz: CFG.hero === 'h' ? SP().map(([x, y, r], i) => ({ x, y, r, z: i + 1 })) : [], nr: CFG.reels, nd: 4, nb: 4, nw: 1, na: CFG.ads, ig: false, hov: '', cop: false, still: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches }; }
   componentDidMount() {
-    if (typeof IntersectionObserver === 'function') this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target._in && e.target.dataset.site) e.target.currentTime = 0; e.target._in = e.isIntersecting; this.run(e.target); }), { threshold: 0.35 });
+    if (typeof IntersectionObserver === 'function') this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target._in && e.target.dataset.site) { e.target.currentTime = 0; this.arrive(e.target); } e.target._in = e.isIntersecting; this.run(e.target); }), { threshold: 0.35 });
     this.scan(); this.tp = 90; this.ry = 0; this.vel = 0;
     if (!CFG.hero) return;
     let last = 0; const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; this.tick(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
@@ -117,7 +117,7 @@ class Component extends DCLogic {
   toss() { const pz = this.state.pz.map((p) => ({ ...p })), low = pz.reduce((a, p) => (p.z < a.z ? p : a)), top = Math.max(...pz.map((p) => p.z)), s = SP()[(this.sp = ((this.sp ?? 2) + 5) % SP().length)]; low.x = s[0] + (Math.random() - 0.5) * 7; low.y = s[1] + (Math.random() - 0.5) * 7; low.r = (Math.random() - 0.5) * 30; low.z = top + 1; this.setState({ pz }); }
   tick(dt) {
     const go = this.idle() && !this.drag;
-    if (CFG.hero === 'e' || CFG.hero === 'i') {
+    if ('dei'.includes(CFG.hero)) {
       if (go) this.tp += 78 * dt + this.vel * dt; this.vel *= 0.94;
       const W = CLIPS.reduce((a, c) => a + c[1], 0), t = ((this.tp % W) + W) % W;
       let x = 0, k = 0; while (t >= x + CLIPS[k][1]) x += CLIPS[k++][1];
@@ -145,6 +145,12 @@ class Component extends DCLogic {
   }
   // a re-render clears styles set by script, so put the timeline and ring back in the same frame
   paint() { (this.ps || []).forEach(([s, k, v]) => { const n = document.querySelector(s); if (n) n.style.setProperty(k, v); }); }
+  // a website shows up: the laptop lid opens and the phone slides in next to it, once
+  arrive(v) {
+    const n = v.parentElement; if (v._ok || this.state.still || !n.animate) return; v._ok = true;
+    if (n.className === 'scr') { n.style.transformOrigin = '50% 100%'; n.animate([{ transform: 'perspective(1600px) rotateX(-82deg)' }, { transform: 'perspective(1600px) rotateX(5deg)', offset: 0.75 }, { transform: 'perspective(1600px) rotateX(0)' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+    else n.animate([{ transform: 'translate(60%,40%) rotate(24deg)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'translate(0,-5%) rotate(-3deg)', offset: 0.75 }, { transform: 'none' }], { duration: 900, delay: 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  }
   // new cards fly out of the button that was pressed
   fling() {
     const z = this.bz; this.bz = null; if (!z || this.state.still) return;
@@ -174,14 +180,14 @@ class Component extends DCLogic {
     const by = (id) => mk(VIDEOS.find((x) => x.id === id), 0), H = CFG.hero, hero = { grab: (e) => this.grab(e) };
     const burst = (key, step, sel) => (e) => { const q = e.currentTarget.getBoundingClientRect(); this.bz = { sel, from: document.querySelectorAll(sel).length, x: q.left + q.width / 2, y: q.top + q.height / 2 }; set({ [key]: S[key] + step }); };
     const fan = (L) => L.slice(0, 5).map((src, i, A) => ({ src, st: { '--i': String(i - (A.length - 1) / 2) } }));
-    if (H === 'i') {
+    if ('di'.includes(H)) {
       const N = CLIPS.length, ad = (L, n) => L.slice(0, n).map(([f, c]) => ({ src: ASSET.img(f + '.webp'), alt: c + ' reklamos maketas' })), fa = (L, n) => fan(L.slice(n).map(([f]) => ASSET.img(f + '.webp')));
       hero.trio = ['I', 'F', 'Y'].map((n, o) => ({ cls: 'lt ' + n, vs: CLIPS.map(([id], i) => { const on = i === (S.clip + o - 1 + N) % N; return { ...by(id), off: on ? '0' : '1', vis: on ? 'on' : '' }; }) }));
       hero.orbit = CLIPS.map(([id], i) => { const v = by(id); return { ...v, cls: 'rc' + (i === S.clip ? ' now' : ''), pl: i % 3 === 1, st: { '--i': String(i) }, tap: () => { if (!this.moved) v.open(); this.moved = false; } }; });
       Object.assign(hero, { d2c: ad(D2C, S.nd), b2b: ad(B2B, S.nb), moreD: S.nd < D2C.length, moreB: S.nb < B2B.length, deckD: fa(D2C, S.nd), deckB: fa(B2B, S.nb), deckR: fan(all.slice(S.nr).map((v) => v.poster)), burstR: burst('nr', CFG.step, '#reels .wall .vid'), burstD: burst('nd', 8, '.d2c .ads img'), burstB: burst('nb', 8, '.b2b .ads img'), burstW: burst('nw', 9, '.st'), moreW: S.nw < SITES.length,
         webs: SITES.slice(0, S.nw).map(([f, n, t, dom]) => ({ n, t, dom, url: 'https://' + dom, dv: ASSET.web(f + '-d.mp4'), mv: ASSET.web(f + '-m.mp4'), dp: ASSET.web(f + '-dv.jpg'), mp: ASSET.web(f + '-mv.jpg'), da: n + ' svetainė kompiuteryje', ma: n + ' svetainė telefone' })) });
     }
-    if (H === 'e' || H === 'i') {
+    if ('dei'.includes(H)) {
       hero.clips = CLIPS.map(([id], i) => ({ ...by(id), off: i === S.clip ? '0' : '1', vis: i === S.clip ? 'on' : '' })); hero.clip = hero.clips[S.clip];
       hero.strip = [0, 1, 2].flatMap(() => CLIPS.map(([id, w], i) => ({ c: by(id).c, w: { width: w + 'px' }, bg: { backgroundImage: 'url(' + ASSET.tile(id + '.webp') + ')' }, au: { backgroundImage: WAVE, backgroundPosition: -i * 47 + 'px 0' } })));
     }
