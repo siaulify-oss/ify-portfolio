@@ -74,18 +74,71 @@ const ADS=[["skoda-new.webp","Škoda"],["bellalab-rayon.webp","BellaLab"],["kalu
 const WALL=[[["skoda-new","a"],["rv","l"],["bonus-tonus-matcha","a"],["pietinia","v"]],[["gym","v"],["bellalab-rayon","a"],["cartelis","l"],["kvapnios-naujienos","a"]],[["kaluma-keramidai","a"],["kolje","v"],["gn-vitaminas","a"],["kaledos","v"]],[["aforce-kimono","l"],["saltalankiu-aliejus","a"],["ruta","v"],["smileta-v4","a"]],[["wacademy-new","a"],["teetailor","v"],["bellalab-kaukes","a"],["vilmers-zaidimas","v"]],[["dnl-bmw","l"],["du-procentai","a"],["berrify","v"],["inhale-nosies","a"]],[["bonus-tonus-akcija","a"],["fomo-1","v"],["kolje-new","a"],["mes","v"]]];
 const LOGOS=[["skoda.webp","Škoda",80,80],["akropolis.webp","Akropolis",150,31],["fomo.webp","FOMO Padel Cup",140,46],["sypsenos.webp","Šypsenos akademija",150,24],["utma.webp","UTMA",150,41],["suncity.webp","Suncity Hotel",133,48],["rv.webp","RV Transport",150,37],["gymplius.webp","GYM+",150,35],["kolje.webp","Kolje",150,38],["anteja.webp","Antėja",146,44],["vilmers.webp","Vilmers Padel Namai",79,81],["kavosdraugas.webp","Kavos Draugas",150,42],["ballzy.webp","Ballzy",137,47],["senvages.webp","Senvagės Loftai",124,52],["aforce.webp","A-Force",150,36],["kvapnios.webp","Kvapnios dalybos",150,34],["tiche.webp","Tichė vandens namai",74,86],["smileta.webp","Smileta",136,47],["gintra.webp","Gintra FA",80,80],["katp.webp","Katpėdėlė",85,76],["proxpadel.webp","Pro X Padel",150,22],["wacademy.webp","WAcademy",80,80],["bellalab.webp","BellaLab",130,49],["duproc.webp","Du procentai",150,35],["bonustonus.webp","Bonus Tonus",85,75],["vidus.webp","Tavo Vidus",145,44],["kaluma.webp","Kaluma",150,26],["tt.webp","Tee & Tailor",108,60],["juma.webp","Juma Therapy",80,80],["weinhale.webp","WeInhale",83,77],["berrify.webp","Berrify",80,80]];
 const WEBS=[["kaluma","KaLuma","Japoniškos kosmetikos parduotuvė","kaluma.lt"]];
+const CLIPS=[["akropolis",250],["cartelis",190],["fomo-rausva",230],["rv",170],["ruta",260],["pietinia",210],["kolje",240],["utma",180],["aforce-kimono",220],["gym",200]];
+const RING=["akropolis","cartelis","fomo-rausva","rv","ruta","utma","pietinia","aforce-kimono","kolje","teetailor"];
+const PANELS=[["I","-7 -7 39 138","M-7 -7h39v138h-39zM0 0h25v124H0z",["utma","ruta","cartelis"]],["F","-4 -7 59 138","M-4 -7h59v138h-59zM0 0h48l3 23H26v30h20v21H26v50H0z",["fomo-rausva","rv","aforce-kimono"]],["Y","-3 -7 79 138","M-3 -7h79v138h-79zM0 0h25l11.5 57L48 0h25L49 93v31H23V93z",["akropolis","pietinia","kolje"]]];
+const PILE=[["kaledos","v"],["bonus-tonus-matcha","a"],["gym","v"],["skoda-new","a"],["ruta","l"],["bellalab-rayon","a"],["rv","v"],["kolje","v"],["kaluma-keramidai","a"],["utma","v"],["gn-vitaminas","a"],["cartelis","l"],["fomo-rausva","v"],["akropolis","l"]];
+const SPOTS=[[49,1,6],[31,3,-9],[77,12,8],[7,16,7],[92,20,-10],[21,84,5],[59,87,-5],[6,62,-12],[40,90,10],[94,66,9],[77,82,-7],[17,42,-6],[86,46,6],[76,50,-9]];
+const SPOTSM=[[50,7,6],[20,5,-9],[80,6,8],[5,13,7],[96,14,-10],[16,68,5],[62,80,-5],[6,84,-12],[38,83,10],[94,82,9],[84,68,-7],[50,68,-6],[30,74,6],[70,71,-9]];
+const WAVE="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 48' preserveAspectRatio='none'%3E%3Cpath stroke='%2395c9dc' stroke-width='2' d='M2 19v10M6 16v16M10 21v6M14 4v40M18 12v24M22 12v24M26 19v10M30 21v6M34 21v6M38 21v6M42 12v24M46 7v34M50 16v16M54 21v6M58 19v10M62 7v34M66 7v34M70 16v16M74 16v16M78 19v10M82 21v6M86 16v16M90 19v10M94 21v6M98 4v40M102 16v16M106 16v16M110 19v10M114 19v10M118 16v16M122 16v16M126 4v40M130 4v40M134 16v16M138 21v6M142 7v34M146 16v16M150 4v40M154 12v24M158 7v34'/%3E%3C/svg%3E\")";
+const D2C=[["bellalab-rayon","BellaLab"],["kaluma-keramidai","KaLuma"],["bonus-tonus-matcha","Bonus Tonus"],["saltalankiu-aliejus","Berrify"],["inhale-nosies","WeInhale"],["gn-vitaminas","RealSport"],["kvapnios-naujienos","Kvapnios dalybos"],["curology","Curology"],["bellalab-kaukes","BellaLab"],["bonus-tonus-akcija","Bonus Tonus"],["liemeneles","Liemenėlių"],["kvapnios-ruduo","Kvapnios dalybos"]];
+const B2B=[["skoda-new","Škoda"],["borgwarner","BorgWarner"],["kolje-new","Verslo dovanų"],["smileta-v4","Smileta"],["wacademy-new","WAcademy"],["du-procentai","Du procentai"],["vilniuslab","VilniusLab"],["smileta-v3","Smileta"],["lk-renovation","LK Renovation"]];
+const SITES=[["siaulify","Šiaulify","Miesto renginių, bendruomenių ir vietų platforma","siaulify.lt"],["kaluma","KaLuma","Japoniškos kosmetikos parduotuvė","kaluma.lt"],["revocelo","Revocelo","Maisto papildų parduotuvė","revocelo.com"]];
+const SP = () => (typeof innerWidth === 'number' && innerWidth <= 700 ? SPOTSM : SPOTS);
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { open: '', nr: CFG.reels, na: CFG.ads, ig: false, hov: '', cop: false, still: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches }; }
+  constructor(p) { super(p); this.state = { open: '', clip: 0, pn: [0, 0, 0], pz: CFG.hero === 'h' ? SP().map(([x, y, r], i) => ({ x, y, r, z: i + 1 })) : [], nr: CFG.reels, nd: 4, nb: 4, nw: 1, na: CFG.ads, ig: false, hov: '', cop: false, still: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches }; }
   componentDidMount() {
-    if (typeof IntersectionObserver === 'function') this.io = new IntersectionObserver((es) => es.forEach((e) => { e.target._in = e.isIntersecting; this.run(e.target); }), { threshold: 0.35 });
-    this.scan();
+    if (typeof IntersectionObserver === 'function') this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target._in && e.target.dataset.site) e.target.currentTime = 0; e.target._in = e.isIntersecting; this.run(e.target); }), { threshold: 0.35 });
+    this.scan(); this.tp = 90; this.ry = 0; this.vel = 0;
+    if (!CFG.hero) return;
+    let last = 0; const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; this.tick(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    if (CFG.hero === 'g') setInterval(() => { if (this.idle()) { const k = this.turn = ((this.turn ?? -1) + 1) % 3, pn = [...this.state.pn]; pn[k] += 1; this.setState({ pn }); } }, 1500);
+    if (CFG.hero === 'h') setInterval(() => { if (this.idle() && !this.drag) this.toss(); }, 2300);
   }
-  run(v) { v.muted = true; if (v._in && !this.state.still && !this.state.open) v.play().catch(() => {}); else v.pause(); }
+  // hero runs only while it is on screen, no film is open and motion is allowed
+  idle() { const h = document.querySelector('.hero'), b = h && h.getBoundingClientRect(); return !this.state.still && !this.state.open && !document.hidden && b && b.bottom > 120; }
+  toss() { const pz = this.state.pz.map((p) => ({ ...p })), low = pz.reduce((a, p) => (p.z < a.z ? p : a)), top = Math.max(...pz.map((p) => p.z)), s = SP()[(this.sp = ((this.sp ?? 2) + 5) % SP().length)]; low.x = s[0] + (Math.random() - 0.5) * 7; low.y = s[1] + (Math.random() - 0.5) * 7; low.r = (Math.random() - 0.5) * 30; low.z = top + 1; this.setState({ pz }); }
+  tick(dt) {
+    const go = this.idle() && !this.drag;
+    if (CFG.hero === 'e' || CFG.hero === 'i') {
+      if (go) this.tp += 78 * dt + this.vel * dt; this.vel *= 0.94;
+      const W = CLIPS.reduce((a, c) => a + c[1], 0), t = ((this.tp % W) + W) % W;
+      let x = 0, k = 0; while (t >= x + CLIPS[k][1]) x += CLIPS[k++][1];
+      this.ps = [];
+      this.ps.push(['[data-trk]', 'transform', 'translate3d(' + -(t + W) + 'px,0,0)']);
+      if (CFG.hero === 'i') this.ps.push(['[data-ring]', '--ry', -(k + (t - x) / CLIPS[k][1] - 0.5) * (360 / CLIPS.length) + 'deg']);
+      this.paint();
+      if (k !== this.state.clip) this.setState({ clip: k });
+    }
+    if (CFG.hero === 'f') { if (go) this.ry += 11 * dt + this.vel * dt * 0.2; this.vel *= 0.95; document.querySelectorAll('[data-ring]').forEach((r) => r.style.setProperty('--ry', this.ry * Number(r.dataset.ring) + 'deg')); }
+  }
+  // drag the timeline or the ring sideways
+  grab(e) {
+    let x = e.clientX, t = e.timeStamp; const x0 = x; this.drag = true; this.moved = false; this.vel = 0;
+    const mv = (m) => { const d = m.clientX - x; if (Math.abs(m.clientX - x0) > 6) this.moved = true; this.vel = (d / Math.max(1, m.timeStamp - t)) * 1000 * (CFG.hero === 'f' ? 1 : -1); x = m.clientX; t = m.timeStamp; if (CFG.hero !== 'f') this.tp -= d; else this.ry += d * 0.2; };
+    const up = () => { this.drag = false; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  }
+  lift(e, i, open) {
+    const el = e.currentTarget, h = el.parentNode.getBoundingClientRect(), p = this.state.pz[i], x0 = e.clientX, y0 = e.clientY; let x = p.x, y = p.y, far = false; this.drag = true;
+    const top = Math.max(...this.state.pz.map((q) => q.z)) + 1; el.classList.add('gr'); el.style.zIndex = top;
+    const mv = (m) => { if (Math.hypot(m.clientX - x0, m.clientY - y0) > 6) far = true; x = p.x + ((m.clientX - x0) / h.width) * 100; y = p.y + ((m.clientY - y0) / h.height) * 100; el.style.left = x + '%'; el.style.top = y + '%'; };
+    const end = (m) => { this.drag = false; el.classList.remove('gr'); removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); this.setState({ pz: this.state.pz.map((q, j) => (j === i ? { ...q, x, y, z: top } : q)) }); if (!far && m.type === 'pointerup' && open) open(); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  }
+  // a re-render clears styles set by script, so put the timeline and ring back in the same frame
+  paint() { (this.ps || []).forEach(([s, k, v]) => { const n = document.querySelector(s); if (n) n.style.setProperty(k, v); }); }
+  // new cards fly out of the button that was pressed
+  fling() {
+    const z = this.bz; this.bz = null; if (!z || this.state.still) return;
+    [...document.querySelectorAll(z.sel)].slice(z.from).forEach((n, i) => { const q = n.getBoundingClientRect(), dx = z.x - q.left - q.width / 2, dy = z.y - q.top - q.height / 2, a = ((i * 37) % 50) - 25; if (n.animate) n.animate([{ transform: `translate(${dx}px,${dy}px) rotate(${a}deg) scale(.18)`, opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: `translate(0,0) rotate(${-a / 8}deg) scale(1.05)`, offset: 0.72 }, { transform: 'none', opacity: 1 }], { duration: 820, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+  }
+  run(v) { v.muted = true; if (v._in && v.dataset.off !== '1' && !this.state.still && !this.state.open) v.play().catch(() => {}); else v.pause(); }
   scan() { document.querySelectorAll('video[data-auto]').forEach((v) => { if (this.io && !v._ob) { v._ob = 1; this.io.observe(v); } this.run(v); }); }
   componentDidUpdate(a, b) {
     const S = this.state, q = (s) => document.querySelector(s), h = q('video[data-pre]');
     if (h && S.hov !== b.hov) { h.muted = true; h.play().catch(() => {}); }
-    this.scan();
+    this.paint(); this.scan(); this.fling();
     if (S.open !== b.open) {
       const d = q('[data-dlg]'), m = q('video[data-main]');
       if (d) { if (!b.open) this.from = document.activeElement; d.focus({ preventScroll: true }); if (m) m.play().catch(() => {}); }
@@ -101,10 +154,27 @@ class Component extends DCLogic {
     const letters = [['utma', 'I'], ['fomo-rausva', 'F'], ['akropolis', 'Y']].map(([id, n]) => { const v = mk(VIDEOS.find((x) => x.id === id), 0); return { ...v, cls: 'lt ' + n, label: 'Raidė ' + n + ': ' + v.c + ', ' + v.t + ', paleisti video' }; });
     const cols = WALL.map((w, i) => ({ cls: 'dc ' + (i % 2 ? 'up' : 'dn') + (S.still ? ' stop' : ''), cards: w.concat(w).map(([id, kind], j) => ({ cls: 'card' + (kind === 'a' ? ' sq' : ''), src: ASSET.tile(id + '.webp'), vid: kind === 'l' && j < w.length ? ASSET.prev(id + '.mp4') : '', st: { '--l': ((i * 5 + (j % w.length) * 11) % 32) + 's' } })) }));
     const par = (e) => { if (S.still) return; const h = e.currentTarget, b = h.getBoundingClientRect(), d = h.querySelector('.drift'); if (d) { d.style.setProperty('--mx', ((e.clientX - b.left) / b.width - 0.5) * -46 + 'px'); d.style.setProperty('--my', ((e.clientY - b.top) / b.height - 0.5) * -34 + 'px'); } };
+    const by = (id) => mk(VIDEOS.find((x) => x.id === id), 0), H = CFG.hero, hero = { grab: (e) => this.grab(e) };
+    const burst = (key, step, sel) => (e) => { const q = e.currentTarget.getBoundingClientRect(); this.bz = { sel, from: document.querySelectorAll(sel).length, x: q.left + q.width / 2, y: q.top + q.height / 2 }; set({ [key]: S[key] + step }); };
+    const fan = (L) => L.slice(0, 5).map((src, i, A) => ({ src, st: { '--i': String(i - (A.length - 1) / 2) } }));
+    if (H === 'i') {
+      const N = CLIPS.length, ad = (L, n) => L.slice(0, n).map(([f, c]) => ({ src: ASSET.img(f + '.webp'), alt: c + ' reklamos maketas' })), fa = (L, n) => fan(L.slice(n).map(([f]) => ASSET.img(f + '.webp')));
+      hero.trio = ['I', 'F', 'Y'].map((n, o) => ({ cls: 'lt ' + n, vs: CLIPS.map(([id], i) => { const on = i === (S.clip + o - 1 + N) % N; return { ...by(id), off: on ? '0' : '1', vis: on ? 'on' : '' }; }) }));
+      hero.orbit = CLIPS.map(([id], i) => { const v = by(id); return { ...v, cls: 'rc' + (i === S.clip ? ' now' : ''), pl: i % 3 === 1, st: { '--i': String(i) }, tap: () => { if (!this.moved) v.open(); this.moved = false; } }; });
+      Object.assign(hero, { d2c: ad(D2C, S.nd), b2b: ad(B2B, S.nb), moreD: S.nd < D2C.length, moreB: S.nb < B2B.length, deckD: fa(D2C, S.nd), deckB: fa(B2B, S.nb), deckR: fan(all.slice(S.nr).map((v) => v.poster)), burstR: burst('nr', CFG.step, '#reels .wall .vid'), burstD: burst('nd', 8, '.d2c .ads img'), burstB: burst('nb', 8, '.b2b .ads img'), burstW: burst('nw', 9, '.st'), moreW: S.nw < SITES.length,
+        webs: SITES.slice(0, S.nw).map(([f, n, t, dom]) => ({ n, t, dom, url: 'https://' + dom, dv: ASSET.web(f + '-d.mp4'), mv: ASSET.web(f + '-m.mp4'), dp: ASSET.web(f + '-dv.jpg'), mp: ASSET.web(f + '-mv.jpg'), da: n + ' svetainė kompiuteryje', ma: n + ' svetainė telefone' })) });
+    }
+    if (H === 'e' || H === 'i') {
+      hero.clips = CLIPS.map(([id], i) => ({ ...by(id), off: i === S.clip ? '0' : '1', vis: i === S.clip ? 'on' : '' })); hero.clip = hero.clips[S.clip];
+      hero.strip = [0, 1, 2].flatMap(() => CLIPS.map(([id, w], i) => ({ c: by(id).c, w: { width: w + 'px' }, bg: { backgroundImage: 'url(' + ASSET.tile(id + '.webp') + ')' }, au: { backgroundImage: WAVE, backgroundPosition: -i * 47 + 'px 0' } })));
+    }
+    if (H === 'f') hero.rings = [RING, [...RING].reverse()].map((L, k) => ({ cls: 'tilt' + (k ? ' two' : ''), dir: k ? '-1' : '1', cards: L.map((id, i) => { const v = by(id); return { ...v, pl: i % 3 === 0, st: { '--i': String(i) }, tap: () => { if (!this.moved) v.open(); this.moved = false; } }; }) }));
+    if (H === 'g') hero.panels = PANELS.map(([n, vb, d, ids], k) => { const at = S.pn[k] % ids.length, vs = ids.map((id, i) => ({ ...by(id), off: i === at ? '0' : '1', vis: i === at ? 'on' : '' })); return { cls: 'pl ' + n + ' s' + ((k * 2 + S.pn[k]) % 5), vb, d, vs, c: vs[at].c, open: vs[at].open, label: 'Raidė ' + n + ': ' + vs[at].label }; });
+    if (H === 'h') hero.pile = PILE.map(([id, kind], i) => { const p = S.pz[i], v = kind === 'a' ? null : by(id); return { cls: 'pc' + (v ? '' : ' sq'), src: v ? v.poster : ASSET.img(id + '.webp'), alt: v ? v.c : 'Reklamos maketas', vid: kind === 'l' ? v.prev : '', st: { left: p.x + '%', top: p.y + '%', rotate: p.r + 'deg', zIndex: String(p.z), '--i': String(i) }, down: (e) => { if (!e.button) this.lift(e, i, v && v.open); } }; });
     const igs = IG.map(([id, c, t]) => ({ id, c, t, url: 'https://www.instagram.com/reel/' + id + '/', frame: 'https://www.instagram.com/reel/' + id + '/embed/', box: 'bx', open: (e) => { if (ASSET.frames) { e.preventDefault(); set({ open: id }); } } }));
     const list = igs.some((x) => x.id === S.open) ? igs : wide.some((x) => x.id === S.open) ? wide : all, at = list.findIndex((x) => x.id === S.open);
     const go = (n) => set({ open: list[(at + n + list.length) % list.length].id });
-    return { nav, letters, cols, par, vids, wide, igs: S.ig ? igs : [], ig: S.ig, moreR: S.nr < all.length, moreIg: S.nr >= all.length && !S.ig, showIg: () => set({ ig: true }), addR: () => set({ nr: S.nr + CFG.step }),
+    return { ...hero, nav, letters, cols, par, vids, wide, igs: S.ig ? igs : [], ig: S.ig, moreR: S.nr < all.length, moreIg: S.nr >= all.length && !S.ig, showIg: () => set({ ig: true }), addR: () => set({ nr: S.nr + CFG.step }),
       ads: ADS.slice(0, S.na).map(([f, c]) => ({ src: ASSET.img(f), c, alt: c + ' reklamos maketas' })), moreA: S.na < ADS.length, addA: () => set({ na: S.na + CFG.astep }),
       logos: LOGOS.map(([f, n, w]) => ({ n, src: ASSET.logo(f), st: { width: w + 'px' } })),
       sites: WEBS.map(([f, n, t, dom]) => ({ n, t, dom, url: 'https://' + dom, d: ASSET.web(f + '-d.webp'), m: ASSET.web(f + '-m.webp'), da: n + ' svetainė kompiuteryje', ma: n + ' svetainė telefone' })),
